@@ -23,6 +23,10 @@
             --sitges-bg: rgba(45, 10, 10, 0.85);
             --sitges-accent: #ff4d4d;
             --sitges-gold: #ffd700;
+
+            /* Paleta Comunicado Organización */
+            --org-gold: #ffb700;
+            --org-bg: rgba(30, 22, 10, 0.85);
         }
 
         body {
@@ -113,6 +117,69 @@
             margin-top: 0;
             text-transform: uppercase;
             letter-spacing: 2px;
+        }
+
+        .panel-comunicado {
+            border: 1px solid var(--org-gold);
+            background-color: var(--org-bg);
+            padding: 20px;
+            box-shadow: 0 0 15px rgba(255, 183, 0, 0.3);
+            color: #ffffff;
+            margin-top: 20px;
+        }
+
+        .panel-comunicado-header {
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.3s ease;
+        }
+
+        .panel-comunicado-header:hover {
+            opacity: 0.8;
+        }
+
+        .panel-comunicado h2 {
+            color: var(--org-gold);
+            border-bottom: 1px solid var(--org-gold);
+            padding-bottom: 5px;
+            margin-top: 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .card-comunicado {
+            background-color: rgba(0, 0, 0, 0.6);
+            border: 1px dashed var(--org-gold);
+            border-left: 4px solid var(--org-gold);
+            padding: 15px;
+            margin-top: 15px;
+            color: #e0e0e0;
+            display: none;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .btn-comunicado {
+            background-color: transparent;
+            color: var(--org-gold);
+            border: 1px solid var(--org-gold);
+            padding: 10px 20px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-comunicado:hover {
+            background-color: var(--org-gold);
+            color: #000;
+            box-shadow: 0 0 15px var(--org-gold);
         }
 
         .btn-sitges {
@@ -502,6 +569,17 @@
         <audio id="audioFmSitges" src="fmsitges.mp3"></audio>
     </div>
 
+    <div class="panel-comunicado">
+        <div class="panel-comunicado-header" onclick="desplegarComunicado()">
+            <h2>☠️💰🛞 [08] COMUNICADO OFICIAL // LA DIRECCIÓN EJECUTIVA</h2>
+            <p style="color: var(--org-gold); margin: 5px 0 0 0;">[TRANSMISIÓN CIFRADA] — PULSA AQUÍ PARA CASCAR LA TRANSMISIÓN</p>
+        </div>
+
+        <button class="btn-comunicado" id="btn-desplegar-comunicado" onclick="desplegarComunicado()">[INTERCEPTAR Y DESPLEGAR COMUNICADO]</button>
+        
+        <div class="card-comunicado" id="comunicado-desplegable"></div>
+    </div>
+
     <footer>
         LA ORGANIZACIÓN SEGUIRÁ INVESTIGANDO PARA DAR CON LA UBICACIÓN PRECISA DE LOS SUJETOS E IRÁ PROPORCIONANDO MÁS INFORMACIÓN SOBRE LOS PASOS A SEGUIR.
     </footer>
@@ -668,7 +746,7 @@ Seguiremos informando... si las transmisiones lo permiten.`;
 
 Pel bell mig del centre s'ha vist a en Ganfool,
 caminant ben xulo com si fos un sol!
-Pel nucli antic passeja en Markus molt atent,
+Pel nucli antic passeja en Markus molt attent,
 esquivant mirades de tota la gent.
 I a la Plaça Nova arriba en Villegas ben eixerit,
 fent xerinola enmig de la nit!
@@ -713,6 +791,40 @@ VISCA LA FESTA MAJOR!`;
                     }
                 }
                 escribirVers();
+            }
+        }
+
+        const textoComunicado = 
+`Atención, agentes y sospechosos:
+
+La cúpula exige la FASE DEL SEGUNDO PAGO: todo miembro debe aportar 80 € por persona (los que ya saldaron la totalidad quedan obviados y con su conciencia limpia).
+
+Informe de última hora: el Club de las Cuatro Ruedas ha pinchado —como el Espanyol en cada jornada en casa— y ha tenido que trasladar apresuradamente sus instalaciones al centro histórico. Un movimiento estratégico que provocará que la Fisher Place tenga que moverse de plaza para rendir cuentas ante La Organización. Como novedad y cambio de última hora en la normativa, el filtro de admisión será implacable: solo una persona apta logrará formar parte del club.
+
+Que no cunda el pánico: el Espanyol fallará y habrá contratiempos, pero la Operación Villegas nunca pinchará. Mención especial a la jerarquía: Gaanfol sigue firme en el trono.
+
+Aporten los fondos antes de que La Organización decida enviar a sus cobradores.`;
+
+        let comunicadoIniciado = false;
+
+        function desplegarComunicado() {
+            const contenedor = document.getElementById('comunicado-desplegable');
+            const boton = document.getElementById('btn-desplegar-comunicado');
+
+            if (!comunicadoIniciado) {
+                comunicadoIniciado = true;
+                contenedor.style.display = 'block';
+                if (boton) boton.style.display = 'none';
+
+                let index = 0;
+                function escribirComunicado() {
+                    if (index < textoComunicado.length) {
+                        contenedor.textContent += textoComunicado.charAt(index);
+                        index++;
+                        setTimeout(escribirComunicado, 18);
+                    }
+                }
+                escribirComunicado();
             }
         }
     </script>
