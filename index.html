@@ -425,6 +425,45 @@
             margin-top: 10px;
             color: #fff;
         }
+
+        /* Estilos del nuevo bloque [09] */
+        .panel-pintxos {
+            border: 2px solid var(--success-green);
+            background-color: rgba(10, 28, 18, 0.92);
+            padding: 20px;
+            box-shadow: 0 0 20px rgba(0, 255, 102, 0.25);
+            color: #ffffff;
+            margin-top: 20px;
+        }
+
+        .panel-pintxos h2 {
+            color: var(--success-green);
+            border-bottom: 1px solid var(--success-green);
+            padding-bottom: 5px;
+            margin-top: 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .pistas-doble-sentido {
+            background-color: rgba(0, 0, 0, 0.6);
+            border-left: 4px solid var(--success-green);
+            padding: 15px;
+            margin: 15px 0;
+        }
+
+        .pistas-doble-sentido li {
+            margin-bottom: 10px;
+        }
+
+        #resultado-pintxos {
+            display: none;
+            margin-top: 15px;
+            padding: 15px;
+            border: 1px dashed var(--success-green);
+            text-align: center;
+            line-height: 1.7;
+        }
     </style>
 </head>
 <body>
@@ -488,7 +527,7 @@
                 <p><strong>Ubicación Clave:</strong> Vilanova (Mencionada en varias versiones).</p>
                 <p><strong>Informe de Entorno:</strong> No se ha confirmado nada, pero los informes coinciden en un detalle preocupante: <span style="color:#ffaa00;">huele un poco a sospechoso y a mar mal ventilado</span>.</p>
             </div>
-            <p style="margin-top: 15px;">Si todo se desarrolla conforme a lo previsto, la operación continuará su curso... y, con suerte, <strong>todo irá sobre ruedas</strong> (o quizás no necesitemos el club de las cuatro ruedas... o quizás sí).</p>
+            <p style="margin-top: 15px;">Si todo se desarrolla conforme a lo previsto, la operación continuará su curso... y, con suerte, <strong>todo irá sobre ruedas</strong> (o quizás no necesitemos el club de las quatro ruedas... o quizás sí).</p>
         </div>
 
         <div class="panel">
@@ -578,6 +617,26 @@
         <button class="btn-comunicado" id="btn-desplegar-comunicado" onclick="desplegarComunicado()">[INTERCEPTAR Y DESPLEGAR COMUNICADO]</button>
         
         <div class="card-comunicado" id="comunicado-desplegable"></div>
+    </div>
+
+    <!-- NUEVO BLOQUE FINAL [09] -->
+    <div class="panel-pintxos">
+        <h2>🍢 [09] ÚLTIMA PISTA // EL DOBLE SENTIDO DE LAS CUATRO RUEDAS</h2>
+        <p>Todo el expediente llevaba meses jugando al despiste con las ruedas. Resuelve el doble sentido y escribe la palabra final:</p>
+
+        <ul class="pistas-doble-sentido">
+            <li><strong>Doble sentido 1 (Pinchar vs. Pincharse):</strong> El <em>Club de las cuatro ruedas</em> "pinchó" como el Espanyol... pero en el norte lo que se "pincha" de verdad va sobre pan, lleva palillo y se toma de barra en barra por el casco antiguo de Bilbao.</li>
+            <li><strong>Doble sentido 2 (Furgoneta + Ruta):</strong> Entre furgoneta, <strong>Bilder Boutique Hotel</strong>, <strong>San Juan</strong> y <strong>Bermeo</strong>, hay escapada costera y ruta gastronómica asegurada.</li>
+            <li><strong>Pista de la palabra:</strong> Son 7 letras (en plural), empieza por <strong>P</strong> y termina por <strong>S</strong>. ¡No te quedes con hambre!</li>
+        </ul>
+
+        <input type="text" id="palabraFinalInput" class="input-terminal" placeholder="INTRODUCIR PALABRA CLAVE FINAL..." maxlength="20">
+        <button class="btn-action" onclick="validarPalabraFinal()">[CONFIRMAR PALABRA Y REVELAR DESTINO]</button>
+
+        <div id="resultado-pintxos"></div>
+        
+        <!-- AUDIO EXTRA PARA REPRODUCIR AL ACERTAR -->
+        <audio id="audioFinalVillegas" src="Operación Villegas.mp3"></audio>
     </div>
 
     <footer>
@@ -825,6 +884,48 @@ Aporten los fondos antes de que La Organización decida enviar a sus cobradores.
                     }
                 }
                 escribirComunicado();
+            }
+        }
+
+        // LÓGICA DEL NUEVO BLOQUE [09]
+        function validarPalabraFinal() {
+            const val = document.getElementById('palabraFinalInput').value.trim().toUpperCase();
+            const box = document.getElementById('resultado-pintxos');
+            const audioFinal = document.getElementById('audioFinalVillegas');
+            
+            box.style.display = "block";
+
+            if (val === 'PINTXOS' || val === 'PINTXO') {
+                box.style.color = "var(--success-green)";
+                box.style.borderColor = "var(--success-green)";
+                box.style.backgroundColor = "rgba(0, 255, 102, 0.1)";
+                box.innerHTML = `
+                    <div style="font-size: 1.1rem; font-weight: bold; margin-bottom: 10px;">
+                        ¡ENHORABUENA! PALABRA CLAVE VALIDADA: BILBAO (CASCO ANTIGUO · BILDER BOUTIQUE HOTEL · FURGONETA · SAN JUAN Y BERMEO)
+                    </div>
+                    <p style="margin: 0 0 12px 0; color: #fff;">
+                        El doble sentido queda resuelto: de las ruedas de la furgoneta y el pinchazo del Espanyol a los mejores pintxos del norte, con parada en San Juan y Bermeo.
+                    </p>
+                    <img src="file_00000000275482108b8d46d5289ded18.png" alt="Escena en Bilbao comiendo pintxos con billete de avión visible" class="img-evidencia">
+                `;
+
+                // Reproducir audio al acertar
+                if (audioFinal) {
+                    audioFinal.play().catch(err => console.error("Error al reproducir el audio final:", err));
+                }
+                
+            } else {
+                box.style.color = "var(--alert-red)";
+                box.style.borderColor = "var(--alert-red)";
+                box.style.backgroundColor = "rgba(255, 51, 51, 0.1)";
+
+                if (val === '') {
+                    box.innerHTML = "ERROR: Escribe la palabra clave (7 letras, empieza por P y termina por S).";
+                } else if (val === 'BILBAO') {
+                    box.innerHTML = "VAS BIEN RUMBO AL NORTE, pero esa no es la palabra final del doble sentido. ¡Piensa en lo que se come en barra!";
+                } else {
+                    box.innerHTML = "PALABRA INCORRECTA: Revisa el doble sentido del 'pinchazo' en el norte y vuelve a intentarlo.";
+                }
             }
         }
     </script>
