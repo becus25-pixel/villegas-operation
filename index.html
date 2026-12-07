@@ -1,255 +1,939 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>OPERACIÓN VILLEGAS - CLASIFICACIÓN: ULTRASECRETO</title>
-<style>
-:root{--terminal-green:#00ff33;--dark-bg:#0a0f0d;--panel-bg:rgba(16,28,21,.85);--alert-red:#ff3333;--success-green:#00ff66;--esp-red:#dc143c;--esp-yellow:#ffcc00;--esp-blue:#0f2b48;--esp-panel-bg:rgba(20,10,15,.85);--sitges-red:#c00;--sitges-bg:rgba(45,10,10,.85);--sitges-accent:#ff4d4d;--org-gold:#ffb700;--org-bg:rgba(30,22,10,.85)}
-body{background-color:var(--dark-bg);color:var(--terminal-green);font-family:'Courier New',Courier,monospace;margin:0;padding:20px;background-image:radial-gradient(circle,#112211 10%,var(--dark-bg) 90%);line-height:1.6}
-.crt-overlay{position:fixed;inset:0;background:linear-gradient(rgba(18,16,16,0) 50%,rgba(0,0,0,.25) 50%),linear-gradient(90deg,rgba(255,0,0,.06),rgba(0,255,0,.02),rgba(0,0,255,.06));background-size:100% 4px,6px 100%;z-index:999;pointer-events:none}
-header{border:2px solid var(--terminal-green);padding:20px;margin-bottom:20px;background-color:var(--panel-bg);box-shadow:0 0 15px rgba(0,255,51,.2);text-align:center}
-.blink{animation:blinker 1s linear infinite;color:var(--alert-red);font-weight:bold}
-@keyframes blinker{50%{opacity:0}}
-.grid-container{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-@media(max-width:768px){.grid-container{grid-template-columns:1fr}}
-.panel{border:1px solid var(--terminal-green);background-color:var(--panel-bg);padding:20px;box-shadow:0 0 10px rgba(0,255,51,.1)}
-.panel-espana{border:1px solid var(--esp-yellow);background-color:var(--esp-panel-bg);padding:20px;box-shadow:0 0 12px rgba(255,204,0,.25);color:#fff}
-.panel-espana h2{color:var(--esp-yellow);border-bottom:1px solid var(--esp-red)}
-.panel-sitges{border:1px solid var(--sitges-accent);background-color:var(--sitges-bg);padding:20px;box-shadow:0 0 15px rgba(204,0,0,.4);color:#fff;margin-top:20px}
-.panel-sitges h2{color:var(--sitges-accent);border-bottom:1px solid var(--sitges-accent)}
-.panel-comunicado{border:1px solid var(--org-gold);background-color:var(--org-bg);padding:20px;box-shadow:0 0 15px rgba(255,183,0,.3);color:#fff;margin-top:20px}
-.panel-comunicado-header{cursor:pointer;user-select:none}
-.panel-comunicado-header:hover{opacity:.8}
-.panel-comunicado h2{color:var(--org-gold);border-bottom:1px solid var(--org-gold)}
-.card-comunicado{background-color:rgba(0,0,0,.6);border:1px dashed var(--org-gold);border-left:4px solid var(--org-gold);padding:15px;margin-top:15px;color:#e0e0e0;display:none;white-space:pre-wrap;word-wrap:break-word;font-size:.95rem;line-height:1.7}
-.btn-comunicado,.btn-sitges,.btn-espana,.btn-action,.btn-audio{cursor:pointer;font-family:inherit;font-weight:bold;transition:all .3s ease;text-transform:uppercase}
-.btn-comunicado{background:transparent;color:var(--org-gold);border:1px solid var(--org-gold);padding:10px 20px;width:100%;margin-top:15px;letter-spacing:1px}
-.btn-comunicado:hover{background:var(--org-gold);color:#000;box-shadow:0 0 15px var(--org-gold)}
-.btn-sitges{background:var(--sitges-red);color:#fff;border:1px solid var(--sitges-accent);padding:12px 20px;width:100%;margin-top:15px;letter-spacing:1px}
-.btn-sitges:hover{background:#ff1a1a;box-shadow:0 0 15px var(--sitges-accent)}
-#vers-desplegable{display:none;margin-top:15px;padding:20px;background-color:rgba(20,0,0,.7);border:1px solid var(--sitges-accent);color:#fff;font-size:.95rem;line-height:1.8;white-space:pre-wrap;word-wrap:break-word}
-.md-logo-container{text-align:center;margin:15px 0;padding:10px;background-color:var(--esp-blue);border:1px solid var(--esp-yellow);border-radius:4px}
-.md-logo{max-width:220px;height:auto;display:block;margin:0 auto}
-.md-logo-placeholder{color:var(--esp-yellow);font-weight:bold;letter-spacing:1.5px;padding:5px 0}
-.card-pista{background-color:rgba(220,20,60,.15);border:1px dashed var(--esp-yellow);border-left:4px solid var(--esp-red);padding:15px;margin-top:15px;color:#fff}
-.card-pista strong{color:var(--esp-yellow)}
-.btn-espana{background:var(--esp-blue);color:var(--esp-yellow);border:1px solid var(--esp-yellow);padding:12px 20px;width:100%;margin-top:15px;letter-spacing:1px}
-.btn-espana:hover{background:var(--esp-red);color:#fff;box-shadow:0 0 15px var(--esp-red)}
-#articulo-desplegable{display:none;margin-top:15px;padding:15px;background-color:rgba(15,43,72,.6);border:1px solid var(--esp-yellow);color:#fff;font-size:.95rem;line-height:1.6;white-space:pre-wrap;word-wrap:break-word}
-h2{border-bottom:1px solid var(--terminal-green);padding-bottom:5px;margin-top:0;text-transform:uppercase;letter-spacing:2px}
-.status-box{background-color:rgba(255,51,51,.1);border:1px dashed var(--alert-red);padding:10px;margin-bottom:15px;color:var(--alert-red)}
-.intel-list{list-style-type:square;padding-left:20px}
-.intel-list li{margin-bottom:10px}
-.btn-action{background:transparent;color:var(--terminal-green);border:1px solid var(--terminal-green);padding:10px 20px;width:100%;margin-top:15px}
-.btn-action:hover{background:var(--terminal-green);color:var(--dark-bg);box-shadow:0 0 15px var(--terminal-green)}
-.input-terminal{width:100%;background:#000;border:1px solid var(--terminal-green);color:var(--terminal-green);padding:10px;font-family:inherit;font-size:1rem;margin-top:10px;box-sizing:border-box;text-transform:uppercase}
-.input-terminal:focus{outline:none;box-shadow:0 0 8px var(--terminal-green)}
-#resultado-dni{margin-top:15px;padding:12px;border:1px dashed var(--terminal-green);text-align:center;font-weight:bold;display:none}
-.img-evidencia{max-width:100%;height:auto;border:1px solid var(--terminal-green);margin-top:15px;box-shadow:0 0 10px rgba(0,255,51,.3);cursor:pointer;transition:transform .3s ease}
-.img-evidencia:hover{transform:scale(1.02)}
-footer{margin-top:30px;text-align:center;font-size:.8rem;opacity:.7;border-top:1px dashed var(--terminal-green);padding-top:10px}
-#terminal-log{background:#000;border:1px solid var(--terminal-green);height:150px;overflow-y:auto;padding:10px;font-size:.9rem;margin-top:10px}
-.audio-player-container{margin-top:15px;background:#000;border:1px dashed var(--terminal-green);padding:15px;text-align:center}
-.audio-controls{display:flex;justify-content:center;align-items:center;gap:15px;margin-top:10px}
-.btn-audio{background:transparent;color:var(--terminal-green);border:1px solid var(--terminal-green);padding:8px 16px}
-.btn-audio:hover{background:var(--terminal-green);color:var(--dark-bg);box-shadow:0 0 10px var(--terminal-green)}
-.audio-status{font-size:.85rem;margin-top:10px;color:#fff}
-.panel-pintxos{border:2px solid var(--success-green);background-color:rgba(10,28,18,.92);padding:20px;box-shadow:0 0 20px rgba(0,255,102,.25);color:#fff;margin-top:20px}
-.panel-pintxos h2{color:var(--success-green);border-bottom:1px solid var(--success-green)}
-.pistas-intrincadas{background-color:rgba(0,0,0,.6);border-left:4px solid var(--success-green);padding:15px;margin:15px 0}
-.pistas-intrincadas li{margin-bottom:10px}
-#resultado-pintxos{display:none;margin-top:15px;padding:15px;border:1px dashed var(--success-green);text-align:center;line-height:1.7}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OPERACIÓN VILLEGAS - CLASIFICACIÓN: ULTRASECRETO</title>
+    <style>
+        :root {
+            --terminal-green: #00ff33;
+            --dark-bg: #0a0f0d;
+            --panel-bg: rgba(16, 28, 21, 0.85);
+            --alert-red: #ff3333;
+            --success-green: #00ff66;
+
+            --esp-red: #dc143c;
+            --esp-yellow: #ffcc00;
+            --esp-blue: #0f2b48;
+            --esp-panel-bg: rgba(20, 10, 15, 0.85);
+
+            --sitges-red: #cc0000;
+            --sitges-bg: rgba(45, 10, 10, 0.85);
+            --sitges-accent: #ff4d4d;
+
+            --org-gold: #ffb700;
+            --org-bg: rgba(30, 22, 10, 0.85);
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--terminal-green);
+            font-family: 'Courier New', Courier, monospace;
+            margin: 0;
+            padding: 20px;
+            background-image: radial-gradient(circle, #112211 10%, var(--dark-bg) 90%);
+            line-height: 1.6;
+        }
+
+        .crt-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            background-size: 100% 4px, 6px 100%;
+            z-index: 999;
+            pointer-events: none;
+        }
+
+        header {
+            border: 2px solid var(--terminal-green);
+            padding: 20px;
+            margin-bottom: 20px;
+            background-color: var(--panel-bg);
+            box-shadow: 0 0 15px rgba(0, 255, 51, 0.2);
+            text-align: center;
+        }
+
+        .blink {
+            animation: blinker 1s linear infinite;
+            color: var(--alert-red);
+            font-weight: bold;
+        }
+
+        @keyframes blinker {
+            50% { opacity: 0; }
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .grid-container { grid-template-columns: 1fr; }
+        }
+
+        .panel {
+            border: 1px solid var(--terminal-green);
+            background-color: var(--panel-bg);
+            padding: 20px;
+            box-shadow: 0 0 10px rgba(0, 255, 51, 0.1);
+        }
+
+        .panel-espana {
+            border: 1px solid var(--esp-yellow);
+            background-color: var(--esp-panel-bg);
+            padding: 20px;
+            box-shadow: 0 0 12px rgba(255, 204, 0, 0.25);
+            color: #ffffff;
+        }
+
+        .panel-espana h2 {
+            color: var(--esp-yellow);
+            border-bottom: 1px solid var(--esp-red);
+            padding-bottom: 5px;
+            margin-top: 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .panel-sitges {
+            border: 1px solid var(--sitges-accent);
+            background-color: var(--sitges-bg);
+            padding: 20px;
+            box-shadow: 0 0 15px rgba(204, 0, 0, 0.4);
+            color: #ffffff;
+            margin-top: 20px;
+        }
+
+        .panel-sitges h2 {
+            color: var(--sitges-accent);
+            border-bottom: 1px solid var(--sitges-accent);
+            padding-bottom: 5px;
+            margin-top: 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .panel-comunicado {
+            border: 1px solid var(--org-gold);
+            background-color: var(--org-bg);
+            padding: 20px;
+            box-shadow: 0 0 15px rgba(255, 183, 0, 0.3);
+            color: #ffffff;
+            margin-top: 20px;
+        }
+
+        .panel-comunicado-header {
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.3s ease;
+        }
+
+        .panel-comunicado-header:hover {
+            opacity: 0.8;
+        }
+
+        .panel-comunicado h2 {
+            color: var(--org-gold);
+            border-bottom: 1px solid var(--org-gold);
+            padding-bottom: 5px;
+            margin-top: 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .card-comunicado {
+            background-color: rgba(0, 0, 0, 0.6);
+            border: 1px dashed var(--org-gold);
+            border-left: 4px solid var(--org-gold);
+            padding: 15px;
+            margin-top: 15px;
+            color: #e0e0e0;
+            display: none;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .btn-comunicado {
+            background-color: transparent;
+            color: var(--org-gold);
+            border: 1px solid var(--org-gold);
+            padding: 10px 20px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-comunicado:hover {
+            background-color: var(--org-gold);
+            color: #000;
+            box-shadow: 0 0 15px var(--org-gold);
+        }
+
+        .btn-sitges {
+            background-color: var(--sitges-red);
+            color: #ffffff;
+            border: 1px solid var(--sitges-accent);
+            padding: 12px 20px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-sitges:hover {
+            background-color: #ff1a1a;
+            color: #ffffff;
+            box-shadow: 0 0 15px var(--sitges-accent);
+        }
+
+        #vers-desplegable {
+            display: none;
+            margin-top: 15px;
+            padding: 20px;
+            background-color: rgba(20, 0, 0, 0.7);
+            border: 1px solid var(--sitges-accent);
+            color: #fff;
+            font-size: 0.95rem;
+            line-height: 1.8;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            box-shadow: inset 0 0 10px rgba(255, 77, 77, 0.2);
+        }
+
+        .md-logo-container {
+            text-align: center;
+            margin: 15px 0;
+            padding: 10px;
+            background-color: var(--esp-blue);
+            border: 1px solid var(--esp-yellow);
+            border-radius: 4px;
+        }
+
+        .md-logo {
+            max-width: 220px;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .md-logo-placeholder {
+            color: var(--esp-yellow);
+            font-weight: bold;
+            letter-spacing: 1.5px;
+            padding: 5px 0;
+            text-transform: uppercase;
+        }
+
+        .card-pista {
+            background-color: rgba(220, 20, 60, 0.15);
+            border: 1px dashed var(--esp-yellow);
+            border-left: 4px solid var(--esp-red);
+            padding: 15px;
+            margin-top: 15px;
+            color: #ffffff;
+            box-shadow: inset 0 0 10px rgba(15, 43, 72, 0.5);
+        }
+
+        .card-pista strong {
+            color: var(--esp-yellow);
+        }
+
+        .btn-espana {
+            background-color: var(--esp-blue);
+            color: var(--esp-yellow);
+            border: 1px solid var(--esp-yellow);
+            padding: 12px 20px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-espana:hover {
+            background-color: var(--esp-red);
+            color: #ffffff;
+            box-shadow: 0 0 15px var(--esp-red);
+        }
+
+        #articulo-desplegable {
+            display: none;
+            margin-top: 15px;
+            padding: 15px;
+            background-color: rgba(15, 43, 72, 0.6);
+            border: 1px solid var(--esp-yellow);
+            color: #fff;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        h2 {
+            border-bottom: 1px solid var(--terminal-green);
+            padding-bottom: 5px;
+            margin-top: 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .status-box {
+            background-color: rgba(255, 51, 51, 0.1);
+            border: 1px dashed var(--alert-red);
+            padding: 10px;
+            margin-bottom: 15px;
+            color: var(--alert-red);
+        }
+
+        .intel-list {
+            list-style-type: square;
+            padding-left: 20px;
+        }
+
+        .intel-list li {
+            margin-bottom: 10px;
+        }
+
+        .btn-action {
+            background-color: transparent;
+            color: var(--terminal-green);
+            border: 1px solid var(--terminal-green);
+            padding: 10px 20px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 15px;
+        }
+
+        .btn-action:hover {
+            background-color: var(--terminal-green);
+            color: var(--dark-bg);
+            box-shadow: 0 0 15px var(--terminal-green);
+        }
+
+        .input-terminal {
+            width: 100%;
+            background-color: #000;
+            border: 1px solid var(--terminal-green);
+            color: var(--terminal-green);
+            padding: 10px;
+            font-family: inherit;
+            font-size: 1rem;
+            margin-top: 10px;
+            box-sizing: border-box;
+            text-transform: uppercase;
+        }
+
+        .input-terminal:focus {
+            outline: none;
+            box-shadow: 0 0 8px var(--terminal-green);
+        }
+
+        #resultado-dni {
+            margin-top: 15px;
+            padding: 12px;
+            border: 1px dashed var(--terminal-green);
+            text-align: center;
+            font-weight: bold;
+            display: none;
+        }
+
+        .img-evidencia {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid var(--terminal-green);
+            margin-top: 15px;
+            box-shadow: 0 0 10px rgba(0, 255, 51, 0.3);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .img-evidencia:hover {
+            transform: scale(1.02);
+        }
+
+        footer {
+            margin-top: 30px;
+            text-align: center;
+            font-size: 0.8rem;
+            opacity: 0.7;
+            border-top: 1px dashed var(--terminal-green);
+            padding-top: 10px;
+        }
+
+        #terminal-log {
+            background-color: #000;
+            border: 1px solid var(--terminal-green);
+            height: 150px;
+            overflow-y: auto;
+            padding: 10px;
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+
+        .audio-player-container {
+            margin-top: 15px;
+            background: #000;
+            border: 1px dashed var(--terminal-green);
+            padding: 15px;
+            text-align: center;
+        }
+
+        .audio-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .btn-audio {
+            background-color: transparent;
+            color: var(--terminal-green);
+            border: 1px solid var(--terminal-green);
+            padding: 8px 16px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .btn-audio:hover {
+            background-color: var(--terminal-green);
+            color: var(--dark-bg);
+            box-shadow: 0 0 10px var(--terminal-green);
+        }
+
+        .audio-status {
+            font-size: 0.85rem;
+            margin-top: 10px;
+            color: #fff;
+        }
+
+        .panel-pintxos {
+            border: 2px solid var(--success-green);
+            background-color: rgba(10, 28, 18, 0.92);
+            padding: 20px;
+            box-shadow: 0 0 20px rgba(0, 255, 102, 0.25);
+            color: #ffffff;
+            margin-top: 20px;
+        }
+
+        .panel-pintxos h2 {
+            color: var(--success-green);
+            border-bottom: 1px solid var(--success-green);
+            padding-bottom: 5px;
+            margin-top: 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .pistas-intrincadas {
+            background-color: rgba(0, 0, 0, 0.6);
+            border-left: 4px solid var(--success-green);
+            padding: 15px;
+            margin: 15px 0;
+        }
+
+        .pistas-intrincadas li {
+            margin-bottom: 10px;
+        }
+
+        #resultado-pintxos {
+            display: none;
+            margin-top: 15px;
+            padding: 15px;
+            border: 1px dashed var(--success-green);
+            text-align: center;
+            line-height: 1.7;
+        }
+    </style>
 </head>
 <body>
-<div class="crt-overlay"></div>
-<header>
-<h1>OPERACIÓN VILLEGAS</h1>
-<div class="blink">▲ CLASIFICACIÓN: ULTRASECRETO ▲</div>
-<p><i>Este expediente tiene carácter reservado y su existencia se limita a fines administrativos internos.</i></p>
-</header>
 
-<div class="grid-container">
-<div class="panel">
-<h2>[01] Estado de los Sujetos</h2>
-<div class="status-box"><strong>ALERTA:</strong> Se confirma la desaparición de: <strong>Villegas, Primo Dani y Markus</strong>.</div>
-<p><strong>Último avistamiento conocido:</strong> El sistema dejó de responder... o empezó a hacerlo con un retraso tan excesivo que técnicamente se consideró silencio.</p>
-<h3>Últimos Informes de Inteligencia:</h3>
-<ul class="intel-list">
-<li><strong>Anomalía Acústica:</strong> Registrada en las últimas 48h. Agentes afirman escuchar en un canal no autorizado: <span style="color:#fff;">"Socio, te sales."</span></li>
-<li><strong>Filtración Policial (Cámara):</strong> Primo Dani detectado desplazándose con total naturalidad acompañado de <i>Kiwi, Berto y Andreu Buenafuente</i>.</li>
-<li><strong>Actividad de Markus:</strong> Registrado en las inmediaciones de <i>Mundo Deportivo</i>. Negociación activa para adquirir una cuenta Premium para ganar al Mister (Fase avanzada de desesperación competitiva).</li>
-</ul>
-</div>
+    <div class="crt-overlay"></div>
 
-<div class="panel">
-<h2>[02] Condiciones de Activación</h2>
-<p>La Operación Villegas está casi activada. <strong>Duración estimada:</strong> 6 meses o hasta su localización.</p>
-<table style="width:100%;border-collapse:collapse;margin-top:15px;">
-<tr style="border-bottom:1px solid var(--terminal-green);"><th style="text-align:left;padding:8px;">Requisito</th><th style="text-align:left;padding:8px;">Detalle</th></tr>
-<tr><td style="padding:8px;"><strong>Aporte Obligatorio</strong></td><td style="padding:8px;color:#fff;">80 € por agente (Bizum o Transferencia)</td></tr>
-<tr><td style="padding:8px;"><strong>Documentación</strong></td><td style="padding:8px;">En vigor + Fotocopia legible del DNI</td></tr>
-<tr><td style="padding:8px;"><strong>Apoyo Crítico</strong></td><td style="padding:8px;color:var(--alert-red);">Cooperación inmediata de: Judith, Karla, Silvia y Laura.</td></tr>
-</table>
-<p style="font-size:.9rem;margin-top:15px;border-left:3px solid var(--terminal-green);padding-left:10px;"><i>"Con tal ayuda, el caso se resolverá mucho más rápido y sin ningún tipo de retraso."</i></p>
-</div>
+    <header>
+        <h1>OPERACIÓN VILLEGAS</h1>
+        <div class="blink">▲ CLASIFICACIÓN: ULTRASECRETO ▲</div>
+        <p><i>Este expediente tiene carácter reservado y su existencia se limita a fines administrativos internos.</i></p>
+    </header>
 
-<div class="panel">
-<h2>[03] Ubicaciones y Análisis de Entorno</h2>
-<p>Los indicios apuntan a ubicaciones conocidas por todos...</p>
-<div style="background-color:rgba(0,255,51,.05);padding:15px;border:1px solid var(--terminal-green);">
-<p><strong>Ubicación Clave:</strong> Vilanova (Mencionada en varias versiones).</p>
-<p><strong>Informe de Entorno:</strong> No se ha confirmado nada, pero los informes coinciden en un detalle preocupante: <span style="color:#ffaa00;">huele un poco a sospechoso y a mar mal ventilado</span>.</p>
-</div>
-<p style="margin-top:15px;">Si todo se desarrolla conforme a lo previsto, la operación continuará su curso... y, con suerte, <strong>todo irá sobre ruedas</strong> (o quizás no necesitemos el club de las cuatro ruedas... o quizás sí).</p>
-</div>
+    <div class="grid-container">
 
-<div class="panel">
-<h2>[04] Intercepción de Audio // Villegas</h2>
-<p>Se ha interceptado una nota de voz cifrada en los servidores locales. El análisis sugiere comunicación directa del sujeto principal.</p>
-<div class="audio-player-container">
-<p style="margin:0 0 10px;font-weight:bold;color:var(--alert-red);">[!] REPRODUCIR ARCHIVO ADJUNTO</p>
-<audio id="audioVillegas" src="Operación Villegas.mp3"></audio>
-<div class="audio-controls">
-<button class="btn-audio" onclick="toggleAudio()">REPRODUCIR / PAUSAR</button>
-<button class="btn-audio" onclick="reiniciarAudio()">REINICIAR</button>
-</div>
-<div class="audio-status" id="audio-status-text">ESTADO: ARCHIVO DETENIDO // LISTO PARA TRANSMISIÓN</div>
-</div>
-<p style="font-size:.85rem;margin-top:15px;color:#ffaa00;"><i>Nota: Si la reproducción falla, verifique que el archivo 'Operación Villegas.mp3' se encuentra exactamente en la misma carpeta que este archivo index.html.</i></p>
-</div>
+        <div class="panel">
+            <h2>[01] Estado de los Sujetos</h2>
+            <div class="status-box">
+                <strong>ALERTA:</strong> Se confirma la desaparición de: <strong>Villegas, Primo Dani y Markus</strong>.
+            </div>
+            <p><strong>Último avistamiento conocido:</strong> El sistema dejó de responder... o empezó a hacerlo con un retraso tan excesivo que técnicamente se consideró silencio.</p>
 
-<div class="panel">
-<h2>[05] Consola de Seguimiento</h2>
-<p>Haz clic para interceptar actualizaciones de la organización en tiempo real:</p>
-<ul class="intel-list" style="margin-bottom:20px;">
-<li>Los sujetos han sido avistados por diferentes clubes.</li>
-<li>Los sujetos no se comunican con sus mujeres.</li>
-<li>¿Ruta terrestre o escapada alternativa? Quizás no haga falta el club de las cuatro ruedas... o tal vez sí.</li>
-</ul>
-<div id="terminal-log">&gt; Sistema listo. Esperando órdenes...</div>
-<button class="btn-action" onclick="interceptarDatos()">SOLICITAR ACTUALIZACIÓN DE ESTADO</button>
-</div>
+            <h3>Últimos Informes de Inteligencia:</h3>
+            <ul class="intel-list">
+                <li><strong>Anomalía Acústica:</strong> Registrada en las últimas 48h. Agentes afirman escuchar en un canal no autorizado: <span style="color:#fff;">"Socio, te sales."</span></li>
+                <li><strong>Filtración Policial (Cámara):</strong> Primo Dani detectado desplazándose con total naturalidad acompañado de <i>Kiwi, Berto y Andreu Buenafuente</i>.</li>
+                <li><strong>Actividad de Markus:</strong> Registrado en las inmediaciones de <i>Mundo Deportivo</i>. Negociación activa para adquirir una cuenta Premium para ganar al Mister (Fase avanzada de desesperación competitiva).</li>
+            </ul>
+        </div>
 
-<div class="panel">
-<h2>[06] Validación de Permiso Especial</h2>
-<p style="color:#ffaa00;font-weight:bold;">[!] ATENCIÓN: El código de acceso NO es el DNI. Introduzca la clave numérica obligatoria en formato de fecha (ddMMyyyy):</p>
-<input type="text" id="dniInput" class="input-terminal" placeholder="SISTEMA // INTRODUCIR CLAVE (ddMMyyyy)" maxlength="12">
-<button class="btn-action" onclick="validarDNI()">EJECUTAR VERIFICACIÓN</button>
-<div id="resultado-dni"></div>
-</div>
+        <div class="panel">
+            <h2>[02] Condiciones de Activación</h2>
+            <p>La Operación Villegas está casi activada. <strong>Duración estimada:</strong> 6 meses o hasta su localización.</p>
 
-<div class="panel-espana">
-<h2>[07] Súperestrella</h2>
-<div class="md-logo-container">
-<img src="MundoDeportivo.svg.png" alt="Mundo Deportivo" class="md-logo" onerror="this.style.display='none';document.getElementById('md-logo-fallback').style.display='block';">
-<div id="md-logo-fallback" class="md-logo-placeholder" style="display:none;">[ LOGO MUNDO DEPORTIVO ]</div>
-</div>
-<div class="card-pista">
-<p style="margin:0;"><strong>Pista:</strong> Marc ha escrito un artículo en Mundo Deportivo sobre una grave filtración: se sospecha que Villegas y Primo Dani no solo estuvieron en la habitación del jugador de la Selección en Madrid, sino que **volvieron con él en el mismo convoy hacia el mismo destino**. ¿Un largo trayecto o un cambio de planes? Quizás no necesitamos el club de las cuatro ruedas... pero quizás sí.</p>
-</div>
-<button class="btn-espana" id="btn-desplegar-articulo" onclick="desplegarArticulo()">[DESMITIFICAR INFORME // REVELAR ARTÍCULO]</button>
-<div id="articulo-desplegable"></div>
-</div>
-</div>
+            <table style="width:100%; border-collapse: collapse; margin-top:15px;">
+                <tr style="border-bottom: 1px solid var(--terminal-green);">
+                    <th style="text-align:left; padding: 8px;">Requisito</th>
+                    <th style="text-align:left; padding: 8px;">Detalle</th>
+                </tr>
+                <tr>
+                    <td style="padding: 8px;"><strong>Aporte Obligatorio</strong></td>
+                    <td style="padding: 8px; color: #fff;">80 € por agente (Bizum o Transferencia)</td>
+                </tr>
+                <tr>
+                    <td style="padding: 8px;"><strong>Documentación</strong></td>
+                    <td style="padding: 8px;">En vigor + Fotocopia legible del DNI</td>
+                </tr>
+                <tr>
+                    <td style="padding: 8px;"><strong>Apoyo Crítico</strong></td>
+                    <td style="padding: 8px; color: var(--alert-red);">Cooperación inmediata de: Judith, Karla, Silvia y Laura.</td>
+                </tr>
+            </table>
+            <p style="font-size:0.9rem; margin-top:15px; border-left: 3px solid var(--terminal-green); padding-left: 10px;">
+                <i>"Con tal ayuda, el caso se resolverá mucho más rápido y sin ningún tipo de retraso."</i>
+            </p>
+        </div>
 
-<div class="panel-sitges">
-<h2>🦅 Vers de Festa Major 🐉</h2>
-<p>S'ha filtrat un vers d'una colla de la Festa Major de Sitges sobre la presència dels sospitosos a la vila:</p>
-<button class="btn-sitges" id="btn-desplegar-vers" onclick="desplegarVers()">Llegir vers</button>
-<div id="vers-desplegable"></div>
-<audio id="audioFmSitges" src="fmsitges.mp3"></audio>
-</div>
+        <div class="panel">
+            <h2>[03] Ubicaciones y Análisis de Entorno</h2>
+            <p>Los indicios apuntan a ubicaciones conocidas por todos...</p>
+            <div style="background-color: rgba(0, 255, 51, 0.05); padding: 15px; border: 1px solid var(--terminal-green);">
+                <p><strong>Ubicación Clave:</strong> Vilanova (Mencionada en varias versiones).</p>
+                <p><strong>Informe de Entorno:</strong> No se ha confirmado nada, pero los informes coinciden en un detalle preocupante: <span style="color:#ffaa00;">huele un poco a sospechoso y a mar mal ventilado</span>.</p>
+            </div>
+            <p style="margin-top: 15px;">Si todo se desarrolla conforme a lo previsto, la operación continuará su curso... y, con suerte, <strong>todo irá sobre ruedas</strong> (o quizás no necesitemos el club de las cuatro ruedas... o quizás sí).</p>
+        </div>
 
-<div class="panel-comunicado">
-<div class="panel-comunicado-header" onclick="desplegarComunicado()">
-<h2>☠️💰🛞 [08] COMUNICADO OFICIAL // LA DIRECCIÓN EJECUTIVA</h2>
-<p style="color:var(--org-gold);margin:5px 0 0;">[TRANSMISIÓN CIFRADA] — PULSA AQUÍ PARA CASCAR LA TRANSMISIÓN</p>
-</div>
-<button class="btn-comunicado" id="btn-desplegar-comunicado" onclick="desplegarComunicado()">[INTERCEPTAR Y DESPLEGAR COMUNICADO]</button>
-<div class="card-comunicado" id="comunicado-desplegable"></div>
-</div>
+        <div class="panel">
+            <h2>[04] Intercepción de Audio // Villegas</h2>
+            <p>Se ha interceptado una nota de voz cifrada en los servidores locales. El análisis sugiere comunicación directa del sujeto principal.</p>
 
-<div class="panel-pintxos">
-<h2>🕵️‍♂️ [09] RESOLUCIÓN TÁCTICA // EL OTRO SENTIDO</h2>
-<p>La inteligencia ha detectado una última contradicción en los informes sobre el movimiento y el destino. Analiza estas variables antes de introducir la clave:</p>
-<ul class="pistas-intrincadas">
-<li><strong>Variable Alfa (El otro "pinchar"):</strong> En el expediente hablaron de pinchar como el Espanyol... pero aquí pinchar va de pan, palillo y barra de bar, no de neumáticos.</li>
-<li><strong>Variable Gamma (El refugio):</strong> El refugio se llama <strong>Bilder Boutique</strong> y está situado en la <strong>Plaza Nueva</strong>.</li>
-<li><strong>Clave final:</strong> 7 letras (en plural), empieza por <strong>P</strong> y termina por <strong>S</strong>.</li>
-</ul>
-<input type="text" id="palabraFinalInput" class="input-terminal" placeholder="ACCESO AL SISTEMA // INTRODUCIR CLAVE..." maxlength="20">
-<button class="btn-action" onclick="validarPalabraFinal()">[EJECUTAR DESCIFRADO Y REVELAR EXPEDIENTE]</button>
-<div id="resultado-pintxos"></div>
-<audio id="audioFinalVillegas" src="Operación Villegas.mp3"></audio>
-</div>
+            <div class="audio-player-container">
+                <p style="margin: 0 0 10px 0; font-weight: bold; color: var(--alert-red);">[!] REPRODUCIR ARCHIVO ADJUNTO</p>
 
-<footer>LA ORGANIZACIÓN SEGUIRÁ INVESTIGANDO PARA DAR CON LA UBICACIÓN PRECISA DE LOS SUJETOS E IRÁ PROPORCIONANDO MÁS INFORMACIÓN SOBRE LOS PASOS A SEGUIR.</footer>
+                <audio id="audioVillegas" src="Operación Villegas.mp3"></audio>
 
-<script>
-const logs=["[INFO] Escaneando frecuencias en Vilanova...","[ALERTA] Analizando olor a mar mal ventilado detectado en los sensores.","[AUDIO] Filtración en canal no autorizado: 'Socio, te sales.'","[MISTER] Cuenta Premium de Markus detectada en el servidor de Mundo Deportivo.","[BIZUM] Esperando transferencias de 80€ de los agentes...","[REQUERIMIENTO] Recordatorio: Se solicita personación urgente de Judith, Karla, Silvia y Laura.","[ESTADO] Investigando medio de transporte... Quizás no necesitamos el club de las cuatro ruedas, ¿o sí?","[AVISTAMIENTO] Los sujetos han sido avistados por diferentes clubes.","[INTEL] Alerta de incomunicación: los sujetos no se comunican con sus mujeres."];
-function interceptarDatos(){const logBox=document.getElementById('terminal-log');const randomLog=logs[Math.floor(Math.random()*logs.length)];const timestamp=new Date().toLocaleTimeString();logBox.innerHTML+=`<br><span style="color:#fff;">[${timestamp}]</span> ${randomLog}`;logBox.scrollTop=logBox.scrollHeight;}
+                <div class="audio-controls">
+                    <button class="btn-audio" onclick="toggleAudio()">REPRODUCIR / PAUSAR</button>
+                    <button class="btn-audio" onclick="reiniciarAudio()">REINICIAR</button>
+                </div>
 
-const audio=document.getElementById('audioVillegas');
-const statusText=document.getElementById('audio-status-text');
-function toggleAudio(){if(audio.paused){audio.play().then(()=>{statusText.innerHTML="ESTADO: <span style='color:var(--success-green);'>TRANSMITIENDO AUDIO...</span>";}).catch(err=>{statusText.innerHTML="ESTADO: <span style='color:var(--alert-red);'>ERROR (Compruebe si existe 'Operación Villegas.mp3')</span>";console.error(err);});}else{audio.pause();statusText.innerHTML="ESTADO: ARCHIVO PAUSADO";}}
-function reiniciarAudio(){audio.currentTime=0;if(!audio.paused){audio.play();statusText.innerHTML="ESTADO: <span style='color:var(--success-green);'>RETRANSMITIENDO DESDE EL INICIO...</span>";}else{statusText.innerHTML="ESTADO: ARCHIVO REINICIADO Y DETENIDO";}}
-audio.addEventListener('ended',()=>{statusText.innerHTML="ESTADO: TRANSMISIÓN FINALIZADA";});
+                <div class="audio-status" id="audio-status-text">ESTADO: ARCHIVO DETENIDO // LISTO PARA TRANSMISIÓN</div>
+            </div>
 
-function validarDNI(){
-const dniVal=document.getElementById('dniInput').value.trim().toUpperCase();
-const resBox=document.getElementById('resultado-dni');
-resBox.style.display="block";
-if(dniVal==='04061991'){resBox.style.color="var(--success-green)";resBox.style.borderColor="var(--success-green)";resBox.style.backgroundColor="rgba(0,255,102,.1)";resBox.innerHTML="STATUS: SOCIO APTO PARA CUATRO RUEDAS <br><br> Villegas detectado. Deberías hablar con tu mujer pronto.";}
-else if(dniVal==='28101992'){resBox.style.color="var(--success-green)";resBox.style.borderColor="var(--success-green)";resBox.style.backgroundColor="rgba(0,255,102,.1)";resBox.innerHTML="STATUS: SOCIO APTO PARA CUATRO RUEDAS <br><br> Primo ha sido rastreado y avistado correctamente. Deberías hablar con tu chica...";}
-else if(dniVal==='23101986'){resBox.style.color="var(--success-green)";resBox.style.borderColor="var(--success-green)";resBox.style.backgroundColor="rgba(0,255,102,.1)";resBox.innerHTML='<div style="margin-bottom:10px;">INFORMACIÓN LOCALIZADA: Esta información debe compartirse en Operación Villegas.</div><img src="1782925207021~2.jpg" alt="Evidencia Operación Villegas" class="img-evidencia">';}
-else if(dniVal==='20121994'){resBox.style.color="var(--success-green)";resBox.style.borderColor="var(--success-green)";resBox.style.backgroundColor="rgba(0,255,102,.1)";resBox.innerHTML='<div style="margin-bottom:10px;">INFORMACIÓN LOCALIZADA: Esta información debe compartirse en Operación Villegas.</div><img src="1782924542169.png" alt="Evidencia Operación Villegas" class="img-evidencia">';}
-else if(dniVal==='21061991'){resBox.style.color="var(--success-green)";resBox.style.borderColor="var(--success-green)";resBox.style.backgroundColor="rgba(0,255,102,.1)";resBox.innerHTML='<div style="margin-bottom:10px;">INFORMACIÓN LOCALIZADA: Archivo de seguimiento cargado correctamente.</div><img src="1783777745961.png" alt="Evidencia Operación Villegas" class="img-evidencia">';}
-else if(dniVal==='1234567Y'){resBox.style.color="var(--success-green)";resBox.style.borderColor="var(--success-green)";resBox.style.backgroundColor="rgba(0,255,102,.1)";resBox.innerHTML="STATUS: APTO PARA CUATRO RUEDAS";}
-else{resBox.style.color="var(--alert-red)";resBox.style.borderColor="var(--alert-red)";resBox.style.backgroundColor="rgba(255,51,51,.1)";resBox.innerHTML=dniVal===''?"ERROR: EL CAMPO NO PUEDE ESTAR VACÍO":"ERROR: CLAVE INCORRECTA / ACCESO RECHAZADO";}
-}
+            <p style="font-size: 0.85rem; margin-top: 15px; color: #ffaa00;">
+                <i>Nota: Si la reproducción falla, verifique que el archivo 'Operación Villegas.mp3' se encuentra exactamente en la misma carpeta que este archivo index.html.</i>
+            </p>
+        </div>
 
-const textoArticulo=`[FILTRACIÓN EXCLUSIVA // MUNDO DEPORTIVO - POR MARC]\n\nDOCUMENTO INTERCEPTADO POR LA CORPORACIÓN: "CUMBRE EN LA SUITE Y LA RUTA OCULTA"\n\nLas celebraciones oficiales por el título mundialista de la Selección Española tocaban a su fin en las calles de la capital, pero en las plantas altas del hotel de concentración las luces jamás llegaron a apagarse.\n\nFuentes confidenciales de La Corporación confirman un hallazgo inquietante: Villegas y Primo Dani lograron franquear todos los controles de seguridad de la RFEF e infiltrarse en la suite reservada de un internacional de 'La Roja'.\n\n¿Qué ocurrió realmente a puerta cerrada minutos antes del traslado? Los registros de seguridad sufrieron una interferencia repentina. Pero lo más alarmante vino después: diversos analistas e informes de rastreo sugieren una firme sospecha... Se cree que Villegas y Primo Dani no regresaron solos, sino que volvieron junto a ese mismo miembro de la Selección compartiendo ruta y destino final.\n\nLa Corporación mantiene abiertas todas las hipótesis. ¿Es el internacional español un aliado de los prófugos de Vilanova o la clave principal para dar con su ubicación?\n\nSeguiremos informando... si las transmisiones lo permiten.`;
-let escritoIniciado=false;
-function desplegarArticulo(){const c=document.getElementById('articulo-desplegable'),b=document.getElementById('btn-desplegar-articulo');if(!escritoIniciado){escritoIniciado=true;c.style.display='block';b.style.display='none';let i=0;(function w(){if(i<textoArticulo.length){c.textContent+=textoArticulo.charAt(i++);setTimeout(w,18);}})();}}
+        <div class="panel">
+            <h2>[05] Consola de Seguimiento</h2>
+            <p>Haz clic para interceptar actualizaciones de la organización en tiempo real:</p>
 
-const textoVers=`[VERS FILTRAT // COLLA DE FESTA MAJOR DE SITGES]\n\nPel bell mig del centre s'ha vist a en Ganfool,\ncaminant ben xulo com si fos un sol!\nPel nucli antic passeja en Markus molt attent,\nesquivant mirades de tota la gent.\nI a la Plaça Nova arriba en Villegas ben eixerit,\nfent xerinola enmig de la nit!\n\nAcompanyats del crack de la selecció,\nvan fent la volta sense cap por.\nEl jugador pensava que faria molta calor,\nperò s'aclimata bé i gaudeix de la Festa Major!\n\nEl Drac treu fumerola, l'Àliga és senyoria,\nels Diables peten fort i la vila ressona d'alegria!\n\nI quan el foc s'apaga i el timbal fa el seu retard,\ntots a una veu cridem ben alt:\n\nVISCA EL GLORIÓS SANT BARTOMEU,\nQUE DE SITGES N'ÉS PATRÓ!\nVISCA LA FESTA MAJOR!`;
-let versIniciat=false;
-function desplegarVers(){const c=document.getElementById('vers-desplegable'),b=document.getElementById('btn-desplegar-vers'),a=document.getElementById('audioFmSitges');if(!versIniciat){versIniciat=true;c.style.display='block';b.style.display='none';if(a)a.play().catch(e=>console.error(e));let i=0;(function w(){if(i<textoVers.length){c.textContent+=textoVers.charAt(i++);setTimeout(w,20);}})();}}
+            <ul class="intel-list" style="margin-bottom: 20px;">
+                <li>Los sujetos han sido avistados por diferentes clubes.</li>
+                <li>Los sujetos no se comunican con sus mujeres.</li>
+                <li>¿Ruta terrestre o escapada alternativa? Quizás no haga falta el club de las cuatro ruedas... o tal vez sí.</li>
+            </ul>
 
-const textoComunicado=`Atención, agentes y sospechosos:\n\nLa cúpula exige la FASE DEL SEGUNDO PAGO: todo miembro debe aportar 80 € por persona (los que ya saldaron la totalidad quedan obviados y con su conciencia limpia).\n\nInforme de última hora: el Club de las Cuatro Ruedas ha pinchado —como el Espanyol en cada jornada en casa— y ha tenido que trasladar apresuradamente sus instalaciones al centro histórico. Un movimiento estratégico que provocará que la Fisher Place tenga que moverse de plaza para rendir cuentas ante La Organización. Como novedad y cambio de última hora en la normativa, el filtro de admisión será implacable: solo una persona apta logrará formar parte del club.\n\nQue no cunda el pánico: el Espanyol fallará y habrá contratiempos, pero la Operación Villegas nunca pinchará. Mención especial a la jerarquía: Gaanfol sigue firme en el trono.\n\nAporten los fondos antes de que La Organización decida enviar a sus cobradores.`;
-let comunicadoIniciado=false;
-function desplegarComunicado(){const c=document.getElementById('comunicado-desplegable'),b=document.getElementById('btn-desplegar-comunicado');if(!comunicadoIniciado){comunicadoIniciado=true;c.style.display='block';if(b)b.style.display='none';let i=0;(function w(){if(i<textoComunicado.length){c.textContent+=textoComunicado.charAt(i++);setTimeout(w,18);}})();}}
+            <div id="terminal-log">&gt; Sistema listo. Esperando órdenes...</div>
+            <button class="btn-action" onclick="interceptarDatos()">SOLICITAR ACTUALIZACIÓN DE ESTADO</button>
+        </div>
 
-function validarPalabraFinal(){
-const val=document.getElementById('palabraFinalInput').value.trim().toUpperCase();
-const box=document.getElementById('resultado-pintxos');
-const audioFinal=document.getElementById('audioFinalVillegas');
-box.style.display="block";
-if(val==='PINTXOS'||val==='PINTXO'){
-box.style.color="var(--success-green)";
-box.style.borderColor="var(--success-green)";
-box.style.backgroundColor="rgba(0,255,102,.1)";
-box.innerHTML=`
-<div style="font-size:1.1rem;font-weight:bold;margin-bottom:10px;">¡MISIÓN CUMPLIDA! CÓDIGO DESCIFRADO</div>
-<p style="margin:0 0 8px;color:#fff;">El doble sentido de "pinchar" queda resuelto: barra, palillo y sabor, con refugio en Bilder Boutique en la Plaza Nueva.</p>
-<p style="margin:0 0 12px;color:var(--org-gold);font-size:.9rem;font-weight:bold;">Pinchando sobre la foto se podrá ver a pantalla completa.</p>
-<img src="file_00000000275482108b8d46d5289ded18.png" alt="Evidencia final del destino" class="img-evidencia" onclick="abrirPantallaCompleta(this.src)">
-`;
-if(audioFinal)audioFinal.play().catch(err=>console.error(err));
-}else{
-box.style.color="var(--alert-red)";
-box.style.borderColor="var(--alert-red)";
-box.style.backgroundColor="rgba(255,51,51,.1)";
-box.innerHTML=val===''?"ERROR: Escribe la palabra clave (7 letras, empieza por P y termina por S).":"ACCESO DENEGADO: Piensa en el doble sentido de 'pinchar' y vuelve a intentarlo.";
-}
-}
+        <div class="panel">
+            <h2>[06] Validación de Permiso Especial</h2>
+            <p style="color: #ffaa00; font-weight: bold;">[!] ATENCIÓN: El código de acceso NO es el DNI. Introduzca la clave numérica obligatoria en formato de fecha (ddMMyyyy):</p>
+            <input type="text" id="dniInput" class="input-terminal" placeholder="SISTEMA // INTRODUCIR CLAVE (ddMMyyyy)" maxlength="12">
+            <button class="btn-action" onclick="validarDNI()">EJECUTAR VERIFICACIÓN</button>
 
-function abrirPantallaCompleta(src){
-const v=window.open("","_blank");
-v.document.write(`<html><head><title>EVIDENCIA // PANTALLA COMPLETA</title><style>body{margin:0;background:#000;display:flex;justify-content:center;align-items:center;height:100vh}img{max-width:100%;max-height:100%;object-fit:contain;cursor:pointer}</style></head><body><img src="${src}" onclick="window.close()" title="Haz clic para cerrar"></body></html>`);
-}
-</script>
+            <div id="resultado-dni"></div>
+        </div>
+
+        <div class="panel-espana">
+            <h2>[07] Súperestrella</h2>
+
+            <div class="md-logo-container">
+                <img src="MundoDeportivo.svg.png" alt="Mundo Deportivo" class="md-logo" onerror="this.style.display='none'; document.getElementById('md-logo-fallback').style.display='block';">
+                <div id="md-logo-fallback" class="md-logo-placeholder" style="display: none;">
+                    [ LOGO MUNDO DEPORTIVO ]
+                </div>
+            </div>
+
+            <div class="card-pista">
+                <p style="margin: 0;">
+                    <strong>Pista:</strong> Marc ha escrito un artículo en Mundo Deportivo sobre una grave filtración: se sospecha que Villegas y Primo Dani no solo estuvieron en la habitación del jugador de la Selección en Madrid, sino que <strong>volvieron con él en el mismo convoy hacia el mismo destino</strong>. ¿Un largo trayecto o un cambio de planes? Quizás no necesitamos el club de las cuatro ruedas... pero quizás sí.
+                </p>
+            </div>
+
+            <button class="btn-espana" id="btn-desplegar-articulo" onclick="desplegarArticulo()">[DESMITIFICAR INFORME // REVELAR ARTÍCULO]</button>
+
+            <div id="articulo-desplegable"></div>
+        </div>
+
+    </div>
+
+    <div class="panel-sitges">
+        <h2>🦅 Vers de Festa Major 🐉</h2>
+        <p>S'ha filtrat un vers d'una colla de la Festa Major de Sitges sobre la presència dels sospitosos a la vila:</p>
+
+        <button class="btn-sitges" id="btn-desplegar-vers" onclick="desplegarVers()">Llegir vers</button>
+
+        <div id="vers-desplegable"></div>
+        <audio id="audioFmSitges" src="fmsitges.mp3"></audio>
+    </div>
+
+    <div class="panel-comunicado">
+        <div class="panel-comunicado-header" onclick="desplegarComunicado()">
+            <h2>☠️💰🛞 [08] COMUNICADO OFICIAL // LA DIRECCIÓN EJECUTIVA</h2>
+            <p style="color: var(--org-gold); margin: 5px 0 0 0;">[TRANSMISIÓN CIFRADA] — PULSA AQUÍ PARA CASCAR LA TRANSMISIÓN</p>
+        </div>
+
+        <button class="btn-comunicado" id="btn-desplegar-comunicado" onclick="desplegarComunicado()">[INTERCEPTAR Y DESPLEGAR COMUNICADO]</button>
+
+        <div class="card-comunicado" id="comunicado-desplegable"></div>
+    </div>
+
+    <div class="panel-pintxos">
+        <h2>🕵️‍♂️ [09] RESOLUCIÓN TÁCTICA // EL OTRO SENTIDO</h2>
+        <p>La inteligencia ha detectado una última contradicción en los informes sobre el movimiento y el destino. Analiza estas variables antes de introducir la clave:</p>
+
+        <ul class="pistas-intrincadas">
+            <li><strong>Variable Alfa (El otro "pinchar"):</strong> En el expediente hablaron de pinchar como el Espanyol... pero aquí pinchar va de pan, palillo y barra de bar, no de neumáticos.</li>
+            <li><strong>Variable Gamma (El refugio):</strong> El refugio se llama <strong>Bilder Boutique</strong> y está situado en la <strong>Plaza Nueva</strong>.</li>
+            <li><strong>Clave final:</strong> 7 letras (en plural), empieza por <strong>P</strong> y termina por <strong>S</strong>.</li>
+        </ul>
+
+        <input type="text" id="palabraFinalInput" class="input-terminal" placeholder="ACCESO AL SISTEMA // INTRODUCIR CLAVE..." maxlength="20">
+        <button class="btn-action" onclick="validarPalabraFinal()">[EJECUTAR DESCIFRADO Y REVELAR EXPEDIENTE]</button>
+
+        <div id="resultado-pintxos"></div>
+        <audio id="audioFinalVillegas" src="Operación Villegas.mp3"></audio>
+    </div>
+
+    <footer>
+        LA ORGANIZACIÓN SEGUIRÁ INVESTIGANDO PARA DAR CON LA UBICACIÓN PRECISA DE LOS SUJETOS E IRÁ PROPORCIONANDO MÁS INFORMACIÓN SOBRE LOS PASOS A SEGUIR.
+    </footer>
+
+    <script>
+        const logs = [
+            "[INFO] Escaneando frecuencias en Vilanova...",
+            "[ALERTA] Analizando olor a mar mal ventilado detectado en los sensores.",
+            "[AUDIO] Filtración en canal no autorizado: 'Socio, te sales.'",
+            "[MISTER] Cuenta Premium de Markus detectada en el servidor de Mundo Deportivo.",
+            "[BIZUM] Esperando transferencias de 80€ de los agentes...",
+            "[REQUERIMIENTO] Recordatorio: Se solicita personación urgente de Judith, Karla, Silvia y Laura.",
+            "[ESTADO] Investigando medio de transporte... Quizás no necesitamos el club de las cuatro ruedas, ¿o sí?",
+            "[AVISTAMIENTO] Los sujetos han sido avistados por diferentes clubes.",
+            "[INTEL] Alerta de incomunicación: los sujetos no se comunican con sus mujeres."
+        ];
+
+        function interceptarDatos() {
+            const logBox = document.getElementById('terminal-log');
+            const randomLog = logs[Math.floor(Math.random() * logs.length)];
+            const timestamp = new Date().toLocaleTimeString();
+
+            logBox.innerHTML += "<br><span style='color: #fff;'>[" + timestamp + "]</span> " + randomLog;
+            logBox.scrollTop = logBox.scrollHeight;
+        }
+
+        const audio = document.getElementById('audioVillegas');
+        const statusText = document.getElementById('audio-status-text');
+
+        function toggleAudio() {
+            if (!audio) return;
+            if (audio.paused) {
+                audio.play()
+                    .then(() => {
+                        statusText.innerHTML = "ESTADO: <span style='color: var(--success-green);'>TRANSMITIENDO AUDIO...</span>";
+                    })
+                    .catch(err => {
+                        statusText.innerHTML = "ESTADO: <span style='color: var(--alert-red);'>ERROR (Compruebe si existe 'Operación Villegas.mp3')</span>";
+                        console.error(err);
+                    });
+            } else {
+                audio.pause();
+                statusText.innerHTML = "ESTADO: ARCHIVO PAUSADO";
+            }
+        }
+
+        function reiniciarAudio() {
+            if (!audio) return;
+            audio.currentTime = 0;
+            if (!audio.paused) {
+                audio.play();
+                statusText.innerHTML = "ESTADO: <span style='color: var(--success-green);'>RETRANSMITIENDO DESDE EL INICIO...</span>";
+            } else {
+                statusText.innerHTML = "ESTADO: ARCHIVO REINICIADO Y DETENIDO";
+            }
+        }
+
+        if (audio) {
+            audio.addEventListener('ended', function() {
+                statusText.innerHTML = "ESTADO: TRANSMISIÓN FINALIZADA";
+            });
+        }
+
+        function validarDNI() {
+            const dniVal = document.getElementById('dniInput').value.trim().toUpperCase();
+            const resBox = document.getElementById('resultado-dni');
+
+            resBox.style.display = "block";
+
+            if (dniVal === '04061991') {
+                resBox.style.color = "var(--success-green)";
+                resBox.style.borderColor = "var(--success-green)";
+                resBox.style.backgroundColor = "rgba(0, 255, 102, 0.1)";
+                resBox.innerHTML = "STATUS: SOCIO APTO PARA CUATRO RUEDAS <br><br> Villegas detectado. Deberías hablar con tu mujer pronto.";
+            } else if (dniVal === '28101992') {
+                resBox.style.color = "var(--success-green)";
+                resBox.style.borderColor = "var(--success-green)";
+                resBox.style.backgroundColor = "rgba(0, 255, 102, 0.1)";
+                resBox.innerHTML = "STATUS: SOCIO APTO PARA CUATRO RUEDAS <br><br> Primo ha sido rastreado y avistado correctamente. Deberías hablar con tu chica...";
+            } else if (dniVal === '23101986') {
+                resBox.style.color = "var(--success-green)";
+                resBox.style.borderColor = "var(--success-green)";
+                resBox.style.backgroundColor = "rgba(0, 255, 102, 0.1)";
+                resBox.innerHTML = '<div style="margin-bottom: 10px;">INFORMACIÓN LOCALIZADA: Esta información debe compartirse en Operación Villegas.</div><img src="1782925207021~2.jpg" alt="Evidencia Operación Villegas" class="img-evidencia">';
+            } else if (dniVal === '20121994') {
+                resBox.style.color = "var(--success-green)";
+                resBox.style.borderColor = "var(--success-green)";
+                resBox.style.backgroundColor = "rgba(0, 255, 102, 0.1)";
+                resBox.innerHTML = '<div style="margin-bottom: 10px;">INFORMACIÓN LOCALIZADA: Esta información debe compartirse en Operación Villegas.</div><img src="1782924542169.png" alt="Evidencia Operación Villegas" class="img-evidencia">';
+            } else if (dniVal === '21061991') {
+                resBox.style.color = "var(--success-green)";
+                resBox.style.borderColor = "var(--success-green)";
+                resBox.style.backgroundColor = "rgba(0, 255, 102, 0.1)";
+                resBox.innerHTML = '<div style="margin-bottom: 10px;">INFORMACIÓN LOCALIZADA: Archivo de seguimiento cargado correctamente.</div><img src="1783777745961.png" alt="Evidencia Operación Villegas" class="img-evidencia">';
+            } else if (dniVal === '1234567Y') {
+                resBox.style.color = "var(--success-green)";
+                resBox.style.borderColor = "var(--success-green)";
+                resBox.style.backgroundColor = "rgba(0, 255, 102, 0.1)";
+                resBox.innerHTML = "STATUS: APTO PARA CUATRO RUEDAS";
+            } else {
+                resBox.style.color = "var(--alert-red)";
+                resBox.style.borderColor = "var(--alert-red)";
+                resBox.style.backgroundColor = "rgba(255, 51, 51, 0.1)";
+                resBox.innerHTML = dniVal === ''
+                    ? "ERROR: EL CAMPO NO PUEDE ESTAR VACÍO"
+                    : "ERROR: CLAVE INCORRECTA / ACCESO RECHAZADO";
+            }
+        }
+
+        const textoArticulo = `[FILTRACIÓN EXCLUSIVA // MUNDO DEPORTIVO - POR MARC]
+
+DOCUMENTO INTERCEPTADO POR LA CORPORACIÓN: "CUMBRE EN LA SUITE Y LA RUTA OCULTA"
+
+Las celebraciones oficiales por el título mundialista de la Selección Española tocaban a su fin en las calles de la capital, pero en las plantas altas del hotel de concentración las luces jamás llegaron a apagarse.
+
+Fuentes confidenciales de La Corporación confirman un hallazgo inquietante: Villegas y Primo Dani lograron franquear todos los controles de seguridad de la RFEF e infiltrarse en la suite reservada de un internacional de 'La Roja'.
+
+¿Qué ocurrió realmente a puerta cerrada minutos antes del traslado? Los registros de seguridad sufrieron una interferencia repentina. Pero lo más alarmante vino después: diversos analistas e informes de rastreo sugieren una firme sospecha... Se cree que Villegas y Primo Dani no regresaron solos, sino que volvieron junto a ese mismo miembro de la Selección compartiendo ruta y destino final.
+
+La Corporación mantiene abiertas todas las hipótesis. ¿Es el internacional español un aliado de los prófugos de Vilanova o la clave principal para dar con su ubicación?
+
+Seguiremos informando... si las transmisiones lo permiten.`;
+
+        let escritoIniciado = false;
+
+        function desplegarArticulo() {
+            const contenedor = document.getElementById('articulo-desplegable');
+            const boton = document.getElementById('btn-desplegar-articulo');
+
+            if (!escritoIniciado) {
+                escritoIniciado = true;
+                contenedor.style.display = 'block';
+                boton.style.display = 'none';
+
+                let index = 0;
+                function escribirMeca() {
+                    if (index < textoArticulo.length) {
+                        contenedor.textContent += textoArticulo.charAt(index);
+                        index++;
+                        setTimeout(escribirMeca, 18);
+                    }
+                }
+                escribirMeca();
+            }
+        }
+
+        const textoVers = `[VERS FILTRAT // COLLA DE FESTA MAJOR DE SITGES]
+
+Pel bell mig del centre s'ha vist a en Ganfool,
+caminant ben xulo com si fos un sol!
+Pel nucli antic passeja en Markus molt attent,
+esquivant mirades de tota la gent.
+I a la Plaça Nova arriba en Villegas ben eixerit,
+fent xerinola enmig de la nit!
+
+Acompanyats del crack de la selecció,
+van fent la volta sense cap por.
+El jugador pensava que faria molta calor,
+però s'aclimata bé i gaudeix de la Festa Major!
+
+El Drac treu fumerola, l'Àliga és senyoria,
+els Diables peten fort i la vila ressona d'alegria!
+
+I quan el foc s'apaga i el timbal fa el seu retard,
+tots a una veu cridem ben alt:
+
+VISCA EL GLORIÓS SANT BARTOMEU,
+QUE DE SITGES N'ÉS PATRÓ!
+VISCA LA FESTA MAJOR!`;
+
+        let versIniciat = false;
+
+        function desplegarVers() {
+            const contenedor = document.getElementById('vers-desplegable');
+            const boton = document.getElementById('btn-desplegar-vers');
+            const audioFm = document.getElementById('audioFmSitges');
+
+            if (!versIniciat) {
+                versIniciat = true;
+                contenedor.style.display = 'block';
+                boton.style.display = 'none';
+
+                if (audioFm) {
+                    audioFm.play().catch(err => console.error("Error al reproducir fmsitges.mp3:", err));
+                }
+
+                let index = 0;
+                function escribirVers() {
+                    if (index < textoVers.length) {
+                        contenedor.textContent += textoVers.charAt(index);
+                        index++;
+                        setTimeout(escribirVers, 20);
+                    }
+                }
+                escribirVers();
+            }
+        }
+
+        const textoComunicado = `Atención, agentes y sospechosos:
+
+La cúpula exige la FASE DEL SEGUNDO PAGO: todo miembro debe aportar 80 € por persona (los que ya saldaron la totalidad quedan obviados y con su conciencia limpia).
+
+Informe de última hora: el Club de las Cuatro Ruedas ha pinchado —como el Espanyol en cada jornada en casa— y ha tenido que trasladar apresuradamente sus instalaciones al centro histórico. Un movimiento estratégico que provocará que la Fisher Place tenga que moverse de plaza para rendir cuentas ante La Organización. Como novedad y cambio de última hora en la normativa, el filtro de admisión será implacable: solo una persona apta logrará formar parte del club.
+
+Que no cunda el pánico: el Espanyol fallará y habrá contratiempos, pero la Operación Villegas nunca pinchará. Mención especial a la jerarquía: Gaanfol sigue firme en el trono.
+
+Aporten los fondos antes de que La Organización decida enviar a sus cobradores.`;
+
+        let comunicadoIniciado = false;
+
+        function desplegarComunicado() {
+            const contenedor = document.getElementById('comunicado-desplegable');
+            const boton = document.getElementById('btn-desplegar-comunicado');
+
+            if (!comunicadoIniciado) {
+                comunicadoIniciado = true;
+                contenedor.style.display = 'block';
+                if (boton) boton.style.display = 'none';
+
+                let index = 0;
+                function escribirComunicado() {
+                    if (index < textoComunicado.length) {
+                        contenedor.textContent += textoComunicado.charAt(index);
+                        index++;
+                        setTimeout(escribirComunicado, 18);
+                    }
+                }
+                escribirComunicado();
+            }
+        }
+
+        function validarPalabraFinal() {
+            const val = document.getElementById('palabraFinalInput').value.trim().toUpperCase();
+            const box = document.getElementById('resultado-pintxos');
+            const audioFinal = document.getElementById('audioFinalVillegas');
+
+            box.style.display = "block";
+
+            if (val === 'PINTXOS' || val === 'PINTXO') {
+                box.style.color = "var(--success-green)";
+                box.style.borderColor = "var(--success-green)";
+                box.style.backgroundColor = "rgba(0, 255, 102, 0.1)";
+                box.innerHTML = `
+                    <div style="font-size: 1.1rem; font-weight: bold; margin-bottom: 10px;">¡MISIÓN CUMPLIDA! CÓDIGO DESCIFRADO</div>
+                    <p style="margin: 0 0 8px 0; color: #fff;">El doble sentido de "pinchar" queda resuelto: barra, palillo y sabor, con refugio en Bilder Boutique en la Plaza Nueva.</p>
+                    <p style="margin: 0 0 12px 0; color: var(--org-gold); font-size: 0.9rem; font-weight: bold;">Pinchando sobre la foto se podrá ver a pantalla completa.</p>
+                    <img src="file_00000000275482108b8d46d5289ded18.png" alt="Evidencia final del destino" class="img-evidencia" onclick="abrirPantallaCompleta(this.src)">
+                `;
+
+                if (audioFinal) {
+                    audioFinal.currentTime = 0;
+                    audioFinal.play().catch(err => console.error("Error al reproducir el audio final:", err));
+                }
+            } else {
+                box.style.color = "var(--alert-red)";
+                box.style.borderColor = "var(--alert-red)";
+                box.style.backgroundColor = "rgba(255, 51, 51, 0.1)";
+                box.innerHTML = val === ''
+                    ? "ERROR: Escribe la palabra clave (7 letras, empieza por P y termina por S)."
+                    : "ACCESO DENEGADO: Piensa en el doble sentido de 'pinchar' y vuelve a intentarlo.";
+            }
+        }
+
+        function abrirPantallaCompleta(src) {
+            const ventana = window.open("", "_blank");
+            if (!ventana) return;
+            ventana.document.write(`
+                <html>
+                <head>
+                    <title>EVIDENCIA // PANTALLA COMPLETA</title>
+                    <style>
+                        body {
+                            margin: 0;
+                            background: #000;
+                            display: flex;
+                            justify-content: center;
+                            align-items: center;
+                            height: 100vh;
+                        }
+                        img {
+                            max-width: 100%;
+                            max-height: 100%;
+                            object-fit: contain;
+                            cursor: pointer;
+                        }
+                    </style>
+                </head>
+                <body>
+                    <img src="${src}" onclick="window.close()" title="Haz clic para cerrar">
+                </body>
+                </html>
+            `);
+            ventana.document.close();
+        }
+    </script>
 </body>
 </html>
