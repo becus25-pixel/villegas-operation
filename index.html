@@ -42,7 +42,7 @@
         .crt-overlay {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
-            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 255, 0, 0.06));
             background-size: 100% 4px, 6px 100%;
             z-index: 999;
             pointer-events: none;
@@ -527,7 +527,7 @@
                 <p><strong>Ubicación Clave:</strong> Vilanova (Mencionada en varias versiones).</p>
                 <p><strong>Informe de Entorno:</strong> No se ha confirmado nada, pero los informes coinciden en un detalle preocupante: <span style="color:#ffaa00;">huele un poco a sospechoso y a mar mal ventilado</span>.</p>
             </div>
-            <p style="margin-top: 15px;">Si todo se desarrolla conforme a lo previsto, la operación continuará su curso... y, con suerte, <strong>todo irá sobre ruedas</strong> (o quizás no necesitemos el club de las quatro ruedas... o quizás sí).</p>
+            <p style="margin-top: 15px;">Si todo se desarrolla conforme a lo previsto, la operación continuará su curso... y, con suerte, <strong>todo irá sobre ruedas</strong> (o quizás no necesitemos el club de las cuatro ruedas... o quizás sí).</p>
         </div>
 
         <div class="panel">
@@ -625,8 +625,8 @@
         <p>Todo el expediente llevaba meses jugando al despiste con las ruedas. Resuelve el doble sentido y escribe la palabra final:</p>
 
         <ul class="pistas-doble-sentido">
-            <li><strong>Doble sentido 1 (Pinchar vs. Pincharse):</strong> El <em>Club de las cuatro ruedas</em> "pinchó" como el Espanyol... pero en el norte lo que se "pincha" de verdad va sobre pan, lleva palillo y se toma de barra en barra por el casco antiguo de Bilbao.</li>
-            <li><strong>Doble sentido 2 (Furgoneta + Ruta):</strong> Entre furgoneta, <strong>Bilder Boutique Hotel</strong>, <strong>San Juan</strong> y <strong>Bermeo</strong>, hay escapada costera y ruta gastronómica asegurada.</li>
+            <li><strong>Doble sentido 1 (Pinchar vs. Pincharse):</strong> El <em>Club de las cuatro ruedas</em> "pinchó" como el Espanyol... pero en el norte lo que se "pincha" de verdad va sobre rebanada, lleva palillo y se toma de barra en barra por el casco antiguo.</li>
+            <li><strong>Doble sentido 2 (Las cuatro ruedas de verdad):</strong> No todo eran ruedas de coche ni del periquito: habrá un vehículo de carga/grupo de cuatro ruedas para moverse por la costa, pasando por <strong>San Juan</strong> y <strong>Bermeo</strong>, con base en un alojamiento <em>boutique</em> de nombre "pictórico" en el centro histórico.</li>
             <li><strong>Pista de la palabra:</strong> Son 7 letras (en plural), empieza por <strong>P</strong> y termina por <strong>S</strong>. ¡No te quedes con hambre!</li>
         </ul>
 
@@ -904,12 +904,11 @@ Aporten los fondos antes de que La Organización decida enviar a sus cobradores.
                         ¡ENHORABUENA! PALABRA CLAVE VALIDADA: BILBAO (CASCO ANTIGUO · BILDER BOUTIQUE HOTEL · FURGONETA · SAN JUAN Y BERMEO)
                     </div>
                     <p style="margin: 0 0 12px 0; color: #fff;">
-                        El doble sentido queda resuelto: de las ruedas de la furgoneta y el pinchazo del Espanyol a los mejores pintxos del norte, con parada en San Juan y Bermeo.
+                        El doble sentido queda resuelto: de las cuatro ruedas de la furgoneta y el pinchazo del Espanyol a los mejores pintxos de Bilbao, alojados en Bilder Boutique Hotel del casco antiguo y con ruta por San Juan y Bermeo.
                     </p>
                     <img src="file_00000000275482108b8d46d5289ded18.png" alt="Escena en Bilbao comiendo pintxos con billete de avión visible" class="img-evidencia">
                 `;
 
-                // Reproducir audio al acertar
                 if (audioFinal) {
                     audioFinal.play().catch(err => console.error("Error al reproducir el audio final:", err));
                 }
@@ -921,8 +920,6 @@ Aporten los fondos antes de que La Organización decida enviar a sus cobradores.
 
                 if (val === '') {
                     box.innerHTML = "ERROR: Escribe la palabra clave (7 letras, empieza por P y termina por S).";
-                } else if (val === 'BILBAO') {
-                    box.innerHTML = "VAS BIEN RUMBO AL NORTE, pero esa no es la palabra final del doble sentido. ¡Piensa en lo que se come en barra!";
                 } else {
                     box.innerHTML = "PALABRA INCORRECTA: Revisa el doble sentido del 'pinchazo' en el norte y vuelve a intentarlo.";
                 }
